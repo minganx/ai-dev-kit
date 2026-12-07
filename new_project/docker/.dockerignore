@@ -1,0 +1,68 @@
+# 版本控制与 CI / 工具配置
+.git/
+.gitignore
+.gitattributes
+.pre-commit-config.yaml
+.github/
+.agents/
+.claude/
+.codex/
+.cursor/
+AGENTS.md
+CLAUDE.md
+*.local.md
+
+# 本地敏感配置与私钥（防止泄露进镜像层）
+.env
+.env.*
+*.key
+*.local
+
+# Python 虚拟环境与缓存（保留 README.md 以免 pyproject.toml 构建报错）
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.eggs/
+*.egg-info/
+
+# Node.js 依赖与构建缓存
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/
+*.tsbuildinfo
+
+# 本地数据库、日志、临时与运行目录
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite3-journal
+*.sqlite-wal
+*.sqlite3-wal
+*.sqlite-shm
+*.sqlite3-shm
+logs/
+tmp/
+.tmp/
+run/
+runtime/
+
+# 本地构建与测试报告
+build/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# IDE 与操作系统噪音
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,33 @@
+{
+  // 与 pyproject.toml 的 requires-python 和 Ruff target-version 保持一致
+  "pythonVersion": "3.12",
+  "typeCheckingMode": "basic",
+  // 默认采用 src 布局；覆盖 src 与 tests，确保两处均参与类型检查与符号索引
+  "include": ["src", "tests"],
+  // 将 src 加入模块搜索路径，保障 tests/ 与 scripts/ 中 IDE 自动导入下拉提示正常工作
+  "extraPaths": ["src"],
+  // 默认对接 uv 创建的 .venv；若使用其他虚拟环境请同步修改或删除这两行
+  "venvPath": ".",
+  "venv": ".venv",
+  "reportMissingImports": true,
+  "reportMissingTypeStubs": false,
+  "exclude": [
+    "**/.*",
+    "**/__pycache__",
+    "**/node_modules",
+    "**/.venv",
+    "**/venv",
+    "**/env",
+    "**/.tox",
+    "**/.nox",
+    "**/dist",
+    "**/build",
+    "**/.eggs",
+    "**/*.egg-info",
+    "**/.mypy_cache",
+    "**/.ruff_cache",
+    "**/__pypackages__",
+    "logs",
+    "tmp"
+  ]
+}

@@ -1,0 +1,43 @@
+# 将以下 local 段落合并进项目根目录的 .pre-commit-config.yaml，
+# 并按项目实际目录与工具清单删减不使用的 Hook。
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: Ruff
+        entry: uv run ruff check --fix --exit-non-zero-on-fix
+        language: system
+        types_or: [python, pyi]
+
+      - id: ruff-format
+        name: Ruff Format
+        entry: uv run ruff format
+        language: system
+        types_or: [python, pyi]
+
+      - id: pyright
+        name: Pyright
+        entry: uv run pyright
+        language: system
+        pass_filenames: false
+        files: ^(src/|tests/|pyproject\.toml$|pyrightconfig\.json$)
+
+      - id: bandit
+        name: Bandit
+        entry: uv run bandit -c pyproject.toml -r src
+        language: system
+        pass_filenames: false
+        files: ^(src/|pyproject\.toml$)
+
+      - id: deptry
+        name: deptry
+        entry: uv run deptry .
+        language: system
+        pass_filenames: false
+        files: ^(src/|scripts/|migrations/|pyproject\.toml$|uv\.lock$)
+
+      - id: commitizen
+        name: Commitizen
+        entry: uv run cz check --commit-msg-file
+        language: system
+        stages: [commit-msg]

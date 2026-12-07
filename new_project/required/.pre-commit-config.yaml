@@ -1,0 +1,11 @@
+# 复制到项目根目录后，将 rev 替换为 ai-dev-kit 已推送的完整 Commit SHA。
+# Python、Prettier 等可选 Hook 片段见 new_project/python/ 与 new_project/markdown-prettier/。
+repos:
+  - repo: https://github.com/minganx/ai-dev-kit
+    rev: <完整 Commit SHA>
+    hooks:
+      - id: check-commit-message
+        # 公司或协作项目如需保留指定署名，按需取消注释并配置白名单：
+        # args:
+        #   - --allow-coauthor-domain=company.com
+        #   - --allow-coauthor-email=alice@example.com

@@ -1,0 +1,9 @@
+---
+description: Cursor 专属工程约束
+alwaysApply: true
+---
+
+# Cursor 专属规则
+
+- 忽略编辑器中偶然打开但与当前任务无关的标签页上下文。
+- 修改完成后优先检查并消除 IDE 实时诊断报错（Linter / Typecheck）再交付。

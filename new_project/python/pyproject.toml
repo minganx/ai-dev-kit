@@ -1,0 +1,98 @@
+# Python 项目配置模板（去版本锁定，Ruff 规则唯一来源）
+# 复制到项目根目录后，替换项目名、顶层包名并执行 `uv add --dev ...`。
+
+# 纯 Python src/ 布局默认使用 uv 原生构建后端（默认识别 src/<package_name>/）；
+# 如项目包含 C/Rust 扩展，按需改为 setuptools 或 maturin。
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[project]
+name = "replace-me"
+version = "0.1.0"
+description = "Replace with project description"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+# 通过 `uv add --dev pytest ruff pyright bandit deptry pre-commit commitizen` 自动写入版本。
+[dependency-groups]
+dev = []
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+src = ["src"]
+# 保留 Ruff 内置排除与 respect-gitignore，仅追加额外忽略目录。
+extend-exclude = ["logs", "tmp"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # Pyflakes
+    "I",   # isort（字母序）
+    "UP",  # pyupgrade（含 Python 3.12 PEP 695 语法升级）
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "SIM", # 简化表达式
+    "D",   # pydocstyle（所有代码统一 Google Style docstring）
+    "RUF", # Ruff 专项规则
+]
+ignore = [
+    "E501",   # 行宽由 formatter 处理
+    "B008",   # FastAPI 等框架常在默认参数中调用函数
+    "B904",   # 是否显式异常链按业务场景决定
+    "SIM108", # 不强制将清晰 if/else 改为三元表达式
+    "D100",   # 不强制每个模块顶部写 docstring
+    "D104",   # 不强制 __init__.py 写 docstring
+    "D105",   # 不强制魔术方法写 docstring
+    "D107",   # 构造函数参数说明写在类 docstring 中即可
+    "D400",   # 避免中文句号「。」被英文句点规则误报
+    "D415",   # 避免中文标点被英文句末标点规则误报
+    "RUF001", # 避免中文字符串中的全角标点被判为易混淆字符
+    "RUF002", # 避免中文 docstring 中的全角标点被判为易混淆字符
+    "RUF003", # 避免中文注释中的全角标点被判为易混淆字符
+]
+# 防止编码中途保存时自动删除刚写好的未引用 import。
+unfixable = ["F401"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.ruff.lint.isort]
+lines-between-types = 1
+combine-as-imports = true
+
+[tool.ruff.format]
+docstring-code-format = true
+docstring-code-line-length = "dynamic"
+
+[tool.deptry]
+known_first_party = ["replace_me"]
+
+[tool.bandit]
+targets = ["src"]
+exclude_dirs = [".venv"]
+# 仅默认跳过 assert（B101）；其他豁免必须按项目安全评审结果逐条添加并注释原因。
+skips = ["B101"]
+confidence = ["MEDIUM", "HIGH"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers"
+# 按项目需要声明测试分级 marker，防止拼写错误静默失效：
+# markers = [
+#     "integration: 需要真实外部服务或数据库",
+# ]
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+version = "0.1.0"
+tag_format = "v$version"
+version_files = ["pyproject.toml:version"]
+update_changelog_on_bump = true
+# 如需在 CHANGELOG 中自动用 <details> 折叠历史版本，可配置自定义 Jinja2 模板：
+# changelog_template = ".commitizen/changelog.j2"

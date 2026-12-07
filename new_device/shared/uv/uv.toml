@@ -1,0 +1,9 @@
+# 设备级 uv 默认配置（可选，适合国内网络环境）
+# 路径：
+# - macOS / Linux: ~/.config/uv/uv.toml
+# - Windows: %APPDATA%\uv\uv.toml
+# 若在海外网络或公司私有 PyPI 环境，跳过本文件或替换为对应源。
+
+[[index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true

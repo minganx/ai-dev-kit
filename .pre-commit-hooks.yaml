@@ -1,0 +1,6 @@
+- id: check-commit-message
+  name: Check and normalize commit message
+  description: 按白名单剥离 Co-authored-by、将 type(scope) 改写为 type: (scope)，并检查 Commit 正文非空且无占位符。
+  entry: check-commit-message
+  language: python
+  stages: [commit-msg]
